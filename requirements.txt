@@ -1,0 +1,7 @@
+Flask>=3.0
+flask-cors>=4.0
+numpy>=1.26
+opencv-python>=4.9
+Shapely>=2.0
+qrcode[pil]>=7.4
+Pillow>=10.0

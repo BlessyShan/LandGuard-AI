@@ -1,0 +1,30 @@
+<!doctype html><html><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LANDGUARD AI</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.locatecontrol@0.82.0/dist/L.Control.Locate.min.css">
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<header><b>◈ LANDGUARD AI</b><span>SIH26010</span></header>
+<main><section class="hero"><div><small>FIELD VERIFICATION PROTOTYPE</small><h1>Land Boundary Intelligence</h1><p>Survey → Map → Match → Detect → Verify</p></div><button onclick="resetSurvey()">↻</button></section>
+<nav><button class="tab active" onclick="show('map')">Survey Map</button><button class="tab" onclick="show('details')">Survey Details</button><button class="tab" onclick="show('change')">Change Detection</button></nav>
+
+<section id="map" class="screen active"><div class="card"><div class="title"><div><h2>Survey Map</h2><span id="count">0 boundary points</span></div><button class="primary" onclick="demo()">Load Demo Survey</button></div><div id="mapbox"></div>
+<div class="metrics"><div><span>Area</span><b id="area">0.00 Acre</b></div><div><span>Perimeter</span><b id="perimeter">0.00 m</b></div><div><span>Accuracy</span><b id="accuracy">—</b></div><div><span>Status</span><b id="status">Waiting</b></div></div>
+<div class="actions"><button class="primary big" onclick="phonePoint()">＋ Add Test Point</button><button class="secondary big" onclick="resetSurvey()">Clear Survey</button></div></div></section>
+
+<section id="details" class="screen"><div class="card"><h2>Survey Details</h2><div class="details">
+<div><span>Parcel ID</span><b id="pid">LG-DEMO-001</b></div><div><span>Owner Name</span><b id="owner">Ramesh Kumar</b></div>
+<div><span>Village</span><b id="village">Demo Village</b></div><div><span>Survey Date</span><b id="date">—</b></div></div>
+<h3>Boundary Points</h3><div class="metrics three"><div><span>Total Points</span><b id="total">0</b></div><div><span>Avg. Accuracy</span><b id="avg">—</b></div><div><span>Status</span><b id="dstatus">Pending</b></div></div>
+<div id="points" class="points"></div><button class="primary full" onclick="show('map')">View Map</button></div></section>
+
+<section id="change" class="screen"><div class="card"><div class="title"><div><h2>Change Detection</h2><span>Record vs current imagery</span></div><button class="primary" onclick="runAI()">Run AI</button></div>
+<div class="images"><div><h3>Record Map</h3><img src="/static/demo-reference.svg"></div><div><h3>Current Survey</h3><img src="/static/demo-current.svg"></div></div>
+<div class="alert"><div>◎</div><section><h2 id="cstatus">No analysis yet</h2><p id="cmsg">Run AI analysis to compare the images.</p></section></div>
+<div class="metrics"><div><span>Area Difference</span><b>+0.18 Acre (7.2%)</b></div><div><span>AI Confidence</span><b id="conf">—</b></div><div><span>Changed Region</span><b id="changed">—</b></div><div><span>Decision</span><b>Human Verify</b></div></div>
+<div class="notice"><b>Important:</b> LANDGUARD AI flags discrepancies. It does not decide ownership.</div>
+<button class="primary full" onclick="report()">Generate Verification Report</button><div id="report" class="report"></div>
+</div></section></main><footer>From one-time land survey to continuous land intelligence</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.locatecontrol@0.82.0/dist/L.Control.Locate.min.js"></script>
+<script src="/static/app.js"></script></body></html>
